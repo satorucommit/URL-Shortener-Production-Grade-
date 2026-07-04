@@ -1,0 +1,19 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and local runtime artifacts
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+/docker-data/
+/volumes/

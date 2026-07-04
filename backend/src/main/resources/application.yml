@@ -1,0 +1,80 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: url-shortener
+  
+  # Cassandra Configuration
+  data:
+    cassandra:
+      keyspace-name: urlshortener
+      contact-points: ${SPRING_DATA_CASSANDRA_CONTACT_POINTS:127.0.0.1}
+      port: ${SPRING_DATA_CASSANDRA_PORT:9042}
+      local-datacenter: ${SPRING_DATA_CASSANDRA_LOCAL_DATACENTER:dc1}
+      schema-action: create-if-not-exists
+      request:
+        timeout: 60s
+        consistency: LOCAL_QUORUM
+      connection:
+        connect-timeout: 60s
+        init-query-timeout: 60s
+  
+  # Redis Configuration
+  redis:
+    host: ${SPRING_REDIS_HOST:127.0.0.1}
+    port: ${SPRING_REDIS_PORT:6379}
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+        max-wait: 2000ms
+
+# Application Configuration
+app:
+  url:
+    base-url: http://localhost:8080
+    short-code-length: 7
+    default-expiry-days: 365
+  
+  cache:
+    url-ttl-seconds: 300
+    hot-url-ttl-seconds: 3600
+    analytics-ttl-seconds: 30
+  
+  rate-limit:
+    shorten:
+      requests-per-minute: 10
+      burst: 5
+    redirect:
+      requests-per-minute: 100
+      burst: 20
+    analytics:
+      requests-per-minute: 20
+      burst: 10
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.urlshortener: DEBUG
+    org.springframework.data.cassandra: INFO
+    io.lettuce: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
